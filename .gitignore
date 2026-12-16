@@ -1,2 +1,20 @@
-.private
+# OS & Editor noise
+.DS_Store
+**/.DS_Store
+*.bak
+*.swp
+*.swo
 
+# Local private overrides & secrets (never commit)
+.private
+.private.*
+!.private.example
+!.private.ps1.example
+.zshrc.local
+*.env
+.env.*
+!.env.example
+
+# Auth & CLI runtime caches
+.config/gh/hosts.yml
+.config/configstore/

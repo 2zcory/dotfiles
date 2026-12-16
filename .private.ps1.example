@@ -1,0 +1,3 @@
+# Local private PowerShell overrides (copy to .private.ps1 or ~/.private.ps1 — gitignored)
+# $env:GIT_NAME = "Your Name"
+# $env:GIT_EMAIL = "you@example.com"

@@ -1,0 +1,26 @@
+name: Verify Dotfiles
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Zsh and Neovim
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh curl
+          curl -fsSL https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz -o /tmp/nvim.tar.gz
+          sudo tar -C /opt -xzf /tmp/nvim.tar.gz
+          sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
+          rm -f /tmp/nvim.tar.gz
+
+      - name: Run sandbox verification suite
+        run: bash tests/verify.sh
