@@ -1,4 +1,5 @@
 return {
+  { import = "lazyvim.plugins.extras.lang.tailwind" },
   {
     "luckasRanarison/tailwind-tools.nvim",
     name = "tailwind-tools",
@@ -8,6 +9,10 @@ return {
       "nvim-telescope/telescope.nvim", -- optional
       "neovim/nvim-lspconfig", -- optional
     },
-    opts = {}, -- your configuration
+    opts = {
+      server = {
+        override = false,
+      },
+    },
   },
 }
